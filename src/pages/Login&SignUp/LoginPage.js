@@ -34,6 +34,7 @@ const LoginPage = () => {
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [formData, setFormData] = useState({
     username: "",
     name: "",
@@ -61,6 +62,7 @@ const LoginPage = () => {
     if (newValue !== null) {
       setIsLoginPage(newValue === "login");
       setError("");
+      setNotice("");
     }
   };
 
@@ -143,6 +145,7 @@ const LoginPage = () => {
       } else {
         setIsLoginPage(true);
         setPassword("");
+        setNotice("Check your email to verify your account before signing in.");
       }
     } catch (error) {
       setError("Something went wrong. Please try again.");
@@ -242,6 +245,12 @@ const LoginPage = () => {
                 <KeyboardIcon style={{ marginRight: 8 }} /> Register
               </ToggleButton>
             </ToggleButtonGroup>
+
+            {notice && (
+              <Typography role="status" color="text.secondary" sx={{ mb: 2 }}>
+                {notice}
+              </Typography>
+            )}
 
             <Box
               component="form"

@@ -187,20 +187,34 @@ const AccountManagement = () => {
 
       const response = await updateUser(updateData);
 
-      if (!response.error) {
-        const currentSession = JSON.parse(sessionStorage.getItem("user")) || {};
-        currentSession.imageUrl = imageUrl;
-        sessionStorage.setItem("user", JSON.stringify(currentSession));
-        setFormData((prev) => ({
-          ...prev,
-          imageUrl: imageUrl,
-        }));
+      if (response.error) {
         setSnackbar({
           open: true,
-          message: "Profile updated successfully",
-          severity: "success",
+          message: response.message || "Failed to update profile",
+          severity: "error",
         });
+        return;
       }
+
+      const { userData, emailChangePending } = response.data;
+      const currentSession = JSON.parse(sessionStorage.getItem("user")) || {};
+      currentSession.imageUrl = userData.imageUrl;
+      currentSession.email = userData.email;
+      sessionStorage.setItem("user", JSON.stringify(currentSession));
+      setUser(userData);
+      setImageFile(null);
+      setFormData((prev) => ({
+        ...prev,
+        email: userData.email,
+        imageUrl: userData.imageUrl,
+      }));
+      setSnackbar({
+        open: true,
+        message: emailChangePending
+          ? "Check your current email address to approve the change."
+          : "Profile updated successfully",
+        severity: "success",
+      });
     } catch (error) {
       console.error("Error updating profile:", error);
       setSnackbar({
