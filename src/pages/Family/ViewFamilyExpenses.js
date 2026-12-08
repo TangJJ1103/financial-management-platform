@@ -64,7 +64,6 @@ const ViewFamilyExpenses = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const isTablet = useMediaQuery(theme.breakpoints.down("md"));
-  const familyRole = sessionStorage.getItem("familyRole");
 
   const [expenses, setExpenses] = useState([]);
   const [filteredExpenses, setFilteredExpenses] = useState([]);
@@ -122,7 +121,13 @@ const ViewFamilyExpenses = () => {
   }, []);
 
   const calculateStatistics = (expensesData) => {
-    if (!expensesData.length) return;
+    if (!expensesData.length) {
+      setTotalExpenses(0);
+      setAverageExpense(0);
+      setHighestExpense(0);
+      setMostCommonCategory("None");
+      return;
+    }
 
     // Total expenses
     const total = expensesData.reduce(
@@ -706,9 +711,7 @@ const ViewFamilyExpenses = () => {
                       Date
                     </TableSortLabel>
                   </TableCell>
-                  {familyRole !== "child" && (
-                    <TableCell align="center">Actions</TableCell>
-                  )}
+                  <TableCell align="center">Actions</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -788,10 +791,11 @@ const ViewFamilyExpenses = () => {
                             {formatDate(expense.expensesDate)}
                           </Typography>
                         </TableCell>
-                        {familyRole !== "child" && (
-                          <TableCell align="center">
-                            <Tooltip title="Delete">
+                        <TableCell align="center">
+                          {expense.canRollback && (
+                            <Tooltip title="Undo expense">
                               <IconButton
+                                aria-label="Undo expense"
                                 size="small"
                                 color="error"
                                 onClick={() => handleOpenDeleteDialog(expense)}
@@ -799,14 +803,14 @@ const ViewFamilyExpenses = () => {
                                 <DeleteIcon fontSize="small" />
                               </IconButton>
                             </Tooltip>
-                          </TableCell>
-                        )}
+                          )}
+                        </TableCell>
                       </TableRow>
                     ))
                 ) : (
                   <TableRow>
                     <TableCell
-                      colSpan={isMobile ? 6 : 7}
+                      colSpan={6}
                       align="center"
                       sx={{ py: 3 }}
                     >
@@ -836,11 +840,10 @@ const ViewFamilyExpenses = () => {
           aria-labelledby="delete-dialog-title"
           aria-describedby="delete-dialog-description"
         >
-          <DialogTitle id="delete-dialog-title">Delete Expense</DialogTitle>
+          <DialogTitle id="delete-dialog-title">Undo Expense</DialogTitle>
           <DialogContent>
             <DialogContentText id="delete-dialog-description">
-              Are you sure you want to delete this expense? This action cannot
-              be undone.
+              Undo this expense and remove it from the family expense list?
             </DialogContentText>
           </DialogContent>
           <DialogActions>
@@ -854,7 +857,7 @@ const ViewFamilyExpenses = () => {
               disabled={deleteLoading}
               startIcon={deleteLoading ? <CircularProgress size={20} /> : null}
             >
-              {deleteLoading ? "Deleting..." : "Delete"}
+              {deleteLoading ? "Undoing..." : "Undo expense"}
             </Button>
           </DialogActions>
         </Dialog>
