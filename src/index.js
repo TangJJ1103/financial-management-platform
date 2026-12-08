@@ -17,6 +17,7 @@ import FamilyManagement from "./pages/Family/FamilyManagement";
 import FamilyMembers from "./pages/Family/FamilyMembers";
 import FamilyInvitations from "./pages/Family/FamilyInvitations";
 import CurrencyConverter from "./pages/Tool/CurrencyConverter";
+import Calculator from "./pages/Tool/Calculator";
 import ViewFamilyExpenses from "./pages/Family/ViewFamilyExpenses";
 import NoInternetPage from "./pages/NoInternet/NoInternetPage";
 import "./globalFunction/axiosInterceptor";
@@ -94,6 +95,7 @@ root.render(
                           path="/tools/currency-converter"
                           element={<CurrencyConverter />}
                         />
+                        <Route path="/tools/calculator" element={<Calculator />} />
                         {/* Add the route for the account management page in the Routes component */}
                         <Route
                           path="/account"
