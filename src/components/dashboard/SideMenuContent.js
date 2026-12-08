@@ -31,6 +31,7 @@ import {
   EmojiEventsRounded,
   BuildRounded,
   CurrencyExchangeRounded,
+  CalculateRounded,
   HomeRounded,
   PeopleAlt as PeopleAltIcon,
   Notifications as NotificationsIcon,
@@ -101,6 +102,11 @@ const toolListItems = [
     text: "Currency Converter",
     icon: <CurrencyExchangeRounded />,
     path: "/tools/currency-converter",
+  },
+  {
+    text: "Calculator",
+    icon: <CalculateRounded />,
+    path: "/tools/calculator",
   },
 ];
 
